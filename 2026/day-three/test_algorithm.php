@@ -55,7 +55,7 @@ TEXT,
 ];
 
 if (!in_array(FALSE, $tests)) {
-  exit("Tests passed :)");
+  exit("Tests passed :)" . PHP_EOL);
 } else {
-  exit("Tests failed :(");
+  exit("Tests failed :(" . PHP_EOL);
 }
