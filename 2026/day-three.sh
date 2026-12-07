@@ -1,3 +1,3 @@
 #!/bin/bash
 cd "$(dirname "$0")"
-php ./day-three/main.php
+php -d memory_limit=512M ./day-three/main.php

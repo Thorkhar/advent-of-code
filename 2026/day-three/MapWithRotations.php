@@ -81,7 +81,9 @@ class MapWithRotations extends Map
   }
 
   /**
-   * Calculate the Euclidean distance between each distinct tree pair
+   * Calculate the Euclidean distance between each distinct tree pair and group
+   * TreePair objects by distance. (This is slow AF but could not be bothered
+   * to optimize it).
    * @return array{distance: float, "tree_0": int, "tree_1": int[]}
    */
   private function tree_pairs_by_distance(): array
@@ -102,6 +104,12 @@ class MapWithRotations extends Map
     return $distance_groups;
   }
 
+  /**
+   * Calculate dot product of the difference vectors of two TreePair objects
+   * @param TreePair $a
+   * @param TreePair $b
+   * @return float|int
+   */
   private function dot_product(TreePair $a, TreePair $b): float
   {
     $product = $a->difference["x"] * $b->difference["x"] +
