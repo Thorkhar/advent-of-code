@@ -1,0 +1,101 @@
+<?php
+require("./Map.php");
+require("./MapWithRotations.php");
+
+function expect_count(string $raw_map, int $expected)
+{
+  $map = new MapWithRotations($raw_map);
+
+  return ($map->count_squares() === $expected);
+}
+
+$tests = [
+  expect_count(
+    <<<TEXT
+#...#
+.....
+.....
+.....
+#...#
+TEXT,
+    1
+  ),
+  expect_count(
+    <<<TEXT
+.#...
+....#
+.....
+#....
+...#.
+TEXT,
+    1
+  ),
+  expect_count(
+    <<<TEXT
+..#..
+.....
+#...#
+.....
+..#..
+TEXT,
+    1
+  ),
+  expect_count(
+    <<<TEXT
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+TEXT,
+    1
+  ),
+  expect_count(
+    <<<TEXT
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+TEXT,
+    6
+  ),
+  expect_count(
+    <<<TEXT
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+TEXT,
+    6
+  ),
+  expect_count(
+    <<<TEXT
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+TEXT,
+    5
+  ),
+  expect_count(
+    <<<TEXT
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+TEXT,
+    196
+  )
+];
